@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blog — Rupesh Adhikari</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <style>
+    /* CSS Variables for consistent colors */
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #3498db;
+      --accent-color: #e74c3c;
+      --light-bg: #f8f9fa;
+      --dark-text: #2c3e50;
+      --light-text: #7f8c8d;
+      --white: #ffffff;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --radius: 8px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: var(--dark-text);
+      background-color: var(--white);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+
+    /* Header Styles */
+    header {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--secondary-color);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav li {
+      margin-left: 2rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--secondary-color);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--light-text);
+      font-size: 1.1rem;
+    }
+
+    /* Blog Grid */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .blog-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-body h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+      line-height: 1.3;
+    }
+
+    .blog-excerpt {
+      color: var(--light-text);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .read-more {
+      display: inline-block;
+      color: var(--secondary-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .read-more:hover {
+      color: var(--accent-color);
+    }
+
+    /* Pagination */
+    .blog-pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    .blog-pagination button {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ddd;
+      background-color: var(--white);
+      color: var(--dark-text);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .blog-pagination button:hover:not(:disabled) {
+      background-color: var(--secondary-color);
+      color: var(--white);
+      border-color: var(--secondary-color);
+    }
+
+    .blog-pagination button.active {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border-color: var(--primary-color);
+    }
+
+    .blog-pagination button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 2.5rem 2rem;
+      margin-top: 3rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-section {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .footer-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+      color: var(--secondary-color);
+    }
+
+    .footer-section p, .footer-section a {
+      color: #ecf0f1;
+      margin-bottom: 0.8rem;
+      display: block;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: var(--secondary-color);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background-color: var(--secondary-color);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #bdc3c7;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      nav ul {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-color);
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem 0;
+        transform: translateY(-100%);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      nav ul.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      nav li {
+        margin: 0.8rem 0;
+      }
+
+      main {
+        padding: 1.5rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="site-header" role="banner">
+    <a href="#" class="logo">Rupesh<span>.</span></a>
+    <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#" class="active">Blog</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="blog" id="blog">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Blog</h2>
+        <p>Thoughts, tutorials & case studies</p>
+      </div>
+
+      <div class="blog-grid" data-aos="fade-up">
+        <!-- Blog cards will be populated by JavaScript -->
+      </div>
+      
+      <!-- Pagination will be added here by JavaScript -->
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Rupesh Adhikari</h3>
+        <p>Creating memorable brands and compelling digital experiences through design thinking and strategic content.</p>
+        <div class="social-links">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Twitter">tw</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="Dribbble">db</a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-section">
+        <h3>Services</h3>
+        <a href="#">Brand Design</a>
+        <a href="#">UI/UX Design</a>
+        <a href="#">Content Strategy</a>
+        <a href="#">Digital Marketing</a>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>Kathmandu, Nepal</p>
+        <a href="mailto:hello@rupesh.com">hello@rupesh.com</a>
+        <a href="tel:+9779800000000">+977 9800000000</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2023 Rupesh Adhikari. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    // Initialize AOS animation library
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({
+        duration: 800,
+        once: true
+      });
+      
+      // Mobile menu toggle
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const navMenu = document.querySelector('nav ul');
+      
+      mobileMenuBtn.addEventListener('click', function() {
+        navMenu.classList.toggle('active');
+        this.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+      });
+      
+      // Blog data - in a real scenario, this would come from an API or database
+      const blogPosts = [
+        {
+          id: 1,
+          title: "Design Thinking for Brands",
+          excerpt: "A quick overview of how design thinking helps create memorable brands and better user experiences.",
+          image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+          category: "Design"
+        },
+        {
+          id: 2,
+          title: "Content That Converts",
+          excerpt: "Practical tips to make your content drive action and engagement across platforms.",
+          image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+          category: "Marketing"
+        },
+        {
+          id: 3,
+          title: "Case Study: Artisan Bakery",
+          excerpt: "How a cohesive brand system helped a local bakery increase foot traffic and online orders.",
+          image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+          category: "Case Study"
+        },
+        {
+          id: 4,
+          title: "The Psychology of Color in Branding",
+          excerpt: "Understanding how color influences perception and decision-making in branding.",
+          image: "https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+          category: "Design"
+        },
+        {
+          id: 5,
+          title: "Social Media Strategy for 2023",
+          excerpt: "Key trends and tactics to maximize your social media presence this year.",
+          image: "https://images.unsplash.com/photo-1611605698323-b1e99cfd37ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+          category: "Marketing"
+        },
+        {
+          id: 6,
+          title: "Building a Personal Brand Online",
+          excerpt: "Step-by-step guide to establishing a strong personal brand in the digital space.",
+          image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+          category: "Branding"
+        },
+        {
+          id: 7,
+          title: "UX Principles for Mobile Apps",
+          excerpt: "Essential user experience principles to consider when designing mobile applications.",
+          image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+          category: "UX Design"
+        },
+        {
+          id: 8,
+          title: "SEO Fundamentals for Content Creators",
+          excerpt: "Basic SEO principles every content creator should know to increase visibility.",
+          image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+          category: "SEO"
+        },
+        {
+          id: 9,
+          title: "The Future of Web Design",
+          excerpt: "Emerging trends and technologies that will shape the future of web design.",
+          image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+          category: "Web Design"
+        }
+      ];
+      
+      // Render blog posts
+      const blogGrid = document.querySelector('.blog-grid');
+      
+      blogPosts.forEach((post, index) => {
+        const article = document.createElement('article');
+        article.className = 'blog-card';
+        article.setAttribute('data-aos', 'fade-up');
+        article.setAttribute('data-aos-delay', (index * 100) + 100);
+        
+        article.innerHTML = `
+          <img src="${post.image}" alt="${post.title}">
+          <div class="card-body">
+            <span class="category" style="color: var(--secondary-color); font-size: 0.9rem; font-weight: 500;">${post.category}</span>
+            <h3>${post.title}</h3>
+            <p class="blog-excerpt">${post.excerpt}</p>
+            <a class="read-more" href="#">Read more →</a>
+          </div>
+        `;
+        
+        blogGrid.appendChild(article);
+      });
+      
+      // Initialize pagination
+      initializePagination();
+    });
+    
+    function initializePagination() {
+      const perPage = 6;
+      const grid = document.querySelector('.blog-grid');
+      const items = Array.from(grid.querySelectorAll('.blog-card'));
+      const totalPages = Math.ceil(items.length / perPage);
+      let current = 1;
+      
+      function renderPage(page) {
+        current = Math.max(1, Math.min(totalPages, page));
+        
+        // Hide all items
+        items.forEach((item) => {
+          item.style.display = 'none';
+        });
+        
+        // Show items for current page
+        const startIndex = (current - 1) * perPage;
+        const endIndex = startIndex + perPage;
+        
+        for (let i = startIndex; i < endIndex && i < items.length; i++) {
+          items[i].style.display = 'block';
+        }
+        
+        renderControls();
+      }
+      
+      function renderControls() {
+        let controls = document.querySelector('.blog-pagination');
+        
+        if (!controls) {
+          controls = document.createElement('div');
+          controls.className = 'blog-pagination';
+          grid.parentNode.insertBefore(controls, grid.nextSibling);
+        }
+        
+        controls.innerHTML = '';
+        
+        // Prev button
+        const prevButton = document.createElement('button');
+        prevButton.textContent = 'Prev';
+        prevButton.disabled = current === 1;
+        prevButton.addEventListener('click', () => renderPage(current - 1));
+        controls.appendChild(prevButton);
+        
+        // Page buttons
+        for (let i = 1; i <= totalPages; i++) {
+          const pageButton = document.createElement('button');
+          pageButton.textContent = i;
+          if (i === current) {
+            pageButton.classList.add('active');
+          }
+          pageButton.addEventListener('click', () => renderPage(i));
+          controls.appendChild(pageButton);
+        }
+        
+        // Next button
+        const nextButton = document.createElement('button');
+        nextButton.textContent = 'Next';
+        nextButton.disabled = current === totalPages;
+        nextButton.addEventListener('click', () => renderPage(current + 1));
+        controls.appendChild(nextButton);
+      }
+      
+      // Initial render
+      renderPage(1);
+    }
+  </script>
+</body>
+</html>
